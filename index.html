@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Blood Bank</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body class="bg-light">
+    <marquee class="bg-danger text-white p-2">Emergency: Need O+ blood at City Hospital. Contact: 9876543210</marquee>
+    <div class="container mt-4 text-center">
+        <h1 class="text-danger mb-4">Blood Donation Center</h1>
+        <div class="row">
+            {% for group, count in stock.items() %}
+            <div class="col-md-3 mb-3"><div class="card shadow-sm"><h3>{{ group }}</h3><p>Available: {{ count }}</p></div></div>
+            {% endfor %}
+        </div>
+        <div class="mt-4">
+            <a href="/register" class="btn btn-danger btn-lg">Register as Donor</a>
+            <a href="/request-blood" class="btn btn-warning btn-lg">Request Blood</a>
+            <a href="/search" class="btn btn-primary btn-lg">Search Donors</a>
+            <a href="/admin" class="btn btn-dark btn-lg">Admin View</a>
+        </div>
+        <hr>
+        <h3>Recent Blood Requests</h3>
+        <ul class="list-group mt-3">
+            {% for req in requests %}
+            <li class="list-group-item">{{ req.patient_name }} needs {{ req.blood_group }} at {{ req.hospital }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
